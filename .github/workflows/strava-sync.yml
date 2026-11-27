@@ -1,15 +1,16 @@
-# Daily at noon Eastern: pull runs from Strava into run_miles.json and commit it if it changed.
-# The push triggers a Vercel deploy. Needs repo secrets STRAVA_CLIENT_ID,
-# STRAVA_CLIENT_SECRET and STRAVA_REFRESH_TOKEN (Settings → Secrets and
-# variables → Actions).
+# Daily around noon Eastern: pull runs from Strava into run_miles.json and commit it
+# if it changed. The push triggers a Vercel deploy. Needs repo secrets
+# STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET and STRAVA_REFRESH_TOKEN (Settings →
+# Secrets and variables → Actions).
 name: Sync Strava runs
 
 on:
-  # Noon Eastern. Cron is UTC, so fire at both 16:00 (EDT) and 17:00 (EST) and
-  # let the check job skip whichever one isn't noon in New York.
+  # 17:07 UTC is noon EST / 1pm EDT. GitHub often starts scheduled runs hours
+  # late, so the sync doesn't depend on the time it actually runs; it's
+  # idempotent and only commits when something changed. The off-hour minute
+  # avoids the busiest top-of-hour slot.
   schedule:
-    - cron: '0 16 * * *'
-    - cron: '0 17 * * *'
+    - cron: '7 17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,26 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Decides whether this run should sync; manual runs always do.
-  check:
-    runs-on: ubuntu-latest
-    outputs:
-      run: ${{ steps.noon.outputs.run }}
-    steps:
-      - name: Check it's noon in New York
-        id: noon
-        run: |
-          hour=$(TZ=America/New_York date +%H)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" != "12" ]; then
-            echo "It's ${hour}:xx in New York; the other scheduled run handles noon."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
-
   sync:
-    needs: check
-    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
