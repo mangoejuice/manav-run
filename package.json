@@ -6,7 +6,8 @@
     "start": "next start",
     "race-stats": "node scripts/race-stats.mjs",
     "strava-auth": "node scripts/strava-auth.mjs",
-    "strava-sync": "node scripts/strava-sync.mjs"
+    "strava-sync": "node scripts/strava-sync.mjs",
+    "photo-set": "node scripts/photo-set.mjs"
   },
   "dependencies": {
     "@flags-sdk/vercel": "^1.6.0",

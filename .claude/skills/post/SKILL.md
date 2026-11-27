@@ -1,17 +1,19 @@
 ---
 name: post
-description: Scaffold a new race write-up or blog post for manav.run — asks which one, collects the metadata, creates the markdown file (and registry entry / GPX for races), then points at the file to write in. Use when the user wants to add, start, or create a new race or blog post.
+description: Scaffold a new race write-up, blog post or photo set for manav.run — asks which one, collects the metadata, creates the markdown file (and registry entry / GPX for races) or adds a Cloudinary folder to photo_sets.json, then points at what to do next. Use when the user wants to add, start, or create a new race, blog post or photo set.
 ---
 
-# New race or blog post
+# New race, blog post or photo set
 
 Creates the boilerplate for a race write-up or a blog post, then hands the user
-the markdown file to write in. Work from the repo root.
+the markdown file to write in; or adds a photo set from Cloudinary. Work from the repo root.
 
 ## 1. Ask what they're creating
 
 Use AskUserQuestion: **Race** (a race report with a GPX route, listed in the
-race registry) or **Blog post** (a post under the Blog tab).
+race registry), **Blog post** (a post under the Blog tab) or **Photo set**
+(photos already uploaded to a Cloudinary folder, shown on the Photography
+page and in the home feed).
 
 Then collect the details below in **one** AskUserQuestion call where possible.
 Offer the derived defaults as the recommended option so the user can accept
@@ -110,6 +112,32 @@ Footnotes go inline, right after the text they annotate, and show in the
 margin on wide screens (tap-to-open on phones):
 `Some claim.{% footnote %}The aside, *markdown* ok.{% /footnote %} More text.`
 
+## 2c. Photo set
+
+Photos are hosted on Cloudinary (cloud `haavntfe`); `photo_sets.json` records
+each photo's public ID and size, and `lib/cloudinary.ts` serves them through
+`next/image`. The user uploads first, one folder per set.
+
+Collect:
+- **Cloudinary folder** — default `photos/<YYYY-MM-DD>-<slug>`, e.g.
+  `photos/2026-02-08-ferry`. The last segment becomes the set id.
+- **Title** — shown on hover on the wall and in the home feed.
+- **Date** — YYYY-MM-DD; where the set sorts on the wall and in the feed.
+
+Check `.env.local` has `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`
+(`grep -c '^CLOUDINARY_API_' .env.local` should print 2 — never print the
+values). If not, tell the user to add them from Cloudinary's Settings → API
+Keys, and stop.
+
+Run `npm run photo-set -- <folder> "<title>" <date>`. It lists the folder,
+sorts photos by filename, and adds or updates the set (keeping any alt text);
+the first real set also removes the placeholder sets. If it finds no images,
+show its message and check the folder name with the user.
+
+Photos are ordered by filename, so suggest naming uploads `01`, `02`... to
+control order. Alt text can be filled in on each photo's `alt` field in
+`photo_sets.json`; it's kept when the script is re-run.
+
 ## 3. Start the dev server
 
 Make sure a dev server is running so the page can be previewed:
@@ -117,7 +145,7 @@ Make sure a dev server is running so the page can be previewed:
 - If something is already listening on port 3000
   (`lsof -iTCP:3000 -sTCP:LISTEN`), check it has the flags on:
   `curl -s localhost:3000/api/flags` should show `"blog":true` for a post
-  (and `"photos":true` for the Running page). If it does, reuse it.
+  (and `"photos":true` for the Running page or a photo set). If it does, reuse it.
   If not, tell the user it's running without the flags and offer to restart it
   rather than killing it unasked.
 - Otherwise start it in the background, with both flags on, so it keeps
@@ -134,14 +162,14 @@ Make sure a dev server is running so the page can be previewed:
 ## 4. Hand off
 
 Finish with a short summary:
-- Every file created or changed, as clickable paths — **the markdown file
+- Every file created or changed, as clickable paths — for a race or post, **the markdown file
   first**, called out as where to write, with a line number pointing at where
   the body starts (the blank line under `### Training` for a race; the
   "Start writing here." line for a post), e.g. `pages/running/<slug>.md:8`.
-- The preview URL, now live: `http://localhost:3000/running/<slug>` or
-  `http://localhost:3000/blog/<slug>`, and where the dev server is running
+- The preview URL, now live: `http://localhost:3000/running/<slug>`,
+  `http://localhost:3000/blog/<slug>` or `http://localhost:3000/photography`, and where the dev server is running
   (reused, Rex window, or background task).
 - Any follow-up left (drop in the GPX + `npm run race-stats`; flip `draft`
   when ready to publish).
 
-Don't commit; the user will commit when the write-up is ready.
+Don't commit; the user will commit when the write-up or photo set is ready.

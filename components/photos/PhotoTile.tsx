@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import type { Photo } from '../../photo_registry';
+import { cloudinaryLoader } from '../../lib/cloudinary';
 
 import styles from './PhotoTile.module.scss';
 
@@ -20,7 +21,14 @@ export function PhotoTile({ photo, alt = false, sizes, className = '' }: PhotoTi
       style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
     >
       {photo.src && (
-        <Image src={photo.src} alt={photo.alt ?? ''} fill sizes={sizes} className={styles.image} />
+        <Image
+          src={photo.src}
+          loader={cloudinaryLoader}
+          alt={photo.alt ?? ''}
+          fill
+          sizes={sizes}
+          className={styles.image}
+        />
       )}
     </div>
   );

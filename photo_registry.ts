@@ -1,5 +1,7 @@
+import data from './photo_sets.json';
+
 export interface Photo {
-  // Path under /public, e.g. '/photos/2026-02-08/01.jpg'. Omit for a gray placeholder.
+  // Cloudinary public ID, e.g. 'photos/2026-02-08-ferry/01'. Omit for a gray placeholder.
   src?: string;
   alt?: string;
   width: number;
@@ -13,43 +15,8 @@ export interface PhotoSet {
   photos: Photo[];
 }
 
-// Newest first. Placeholder sets until real photos are added.
-const photoSets: PhotoSet[] = [
-  {
-    id: 'placeholder-2026-02-08',
-    title: 'Photo set title',
-    date: '2026-02-08',
-    photos: [
-      { width: 4, height: 5 },
-      { width: 3, height: 2 },
-      { width: 4, height: 3 },
-      { width: 2, height: 3 },
-      { width: 3, height: 2 },
-    ],
-  },
-  {
-    id: 'placeholder-2025-09-14',
-    title: 'Photo set title',
-    date: '2025-09-14',
-    photos: [
-      { width: 2, height: 3 },
-      { width: 3, height: 2 },
-      { width: 4, height: 5 },
-      { width: 3, height: 2 },
-    ],
-  },
-  {
-    id: 'placeholder-2025-06-01',
-    title: 'Photo set title',
-    date: '2025-06-01',
-    photos: [
-      { width: 3, height: 2 },
-      { width: 2, height: 3 },
-      { width: 4, height: 5 },
-      { width: 3, height: 2 },
-      { width: 2, height: 3 },
-    ],
-  },
-];
+// Sets live in photo_sets.json, written by `npm run photo-set` from a
+// Cloudinary folder (or by hand). Newest first.
+const photoSets: PhotoSet[] = [...data].sort((a, b) => b.date.localeCompare(a.date));
 
 export default photoSets;
