@@ -1,5 +1,6 @@
 .tile {
     position: relative;
+    aspect-ratio: var(--ratio);
     overflow: hidden;
     background: #e8e9ed;
 

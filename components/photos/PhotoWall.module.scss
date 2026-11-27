@@ -27,6 +27,21 @@ $gap: 10px;
     position: relative;
 }
 
+// Tiles with a photo are buttons that open the full-size view.
+.open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+
+    &:focus-visible {
+        outline: 2px solid $text-color;
+        outline-offset: 2px;
+    }
+}
+
 // Title + date over a bottom gradient, shown on hover (desktop/tablet).
 .overlay {
     position: absolute;
@@ -40,7 +55,8 @@ $gap: 10px;
     opacity: 0;
     transition: opacity 150ms ease;
 
-    .frame:hover & {
+    .frame:hover &,
+    .frame:focus-visible & {
         opacity: 1;
     }
 

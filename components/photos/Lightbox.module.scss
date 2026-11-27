@@ -1,0 +1,141 @@
+@import '../../styles/globals.scss';
+
+$card-padding: 0.75rem;
+$caption-height: 2.5rem;
+$control: rgba(255, 255, 255, 0.85);
+
+// The dialog covers the viewport but is transparent: the page shows through
+// the dimmed backdrop, and clicks on it (outside the card) close the photo.
+.dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    // Vertical drags change photo instead of scrolling or bouncing the page.
+    touch-action: none;
+
+    &::backdrop {
+        background: rgba(18, 20, 28, 0.55);
+        backdrop-filter: blur(3px);
+
+        // A full-screen blur costs frames while the card is dragged on phones.
+        @include mobile-only {
+            backdrop-filter: none;
+            background: rgba(18, 20, 28, 0.65);
+        }
+    }
+}
+
+// The page behind doesn't scroll while a photo is open.
+:global(body):has(.dialog[open]) {
+    overflow: hidden;
+}
+
+.layout {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    // Room for the arrows beside the card and the close button above it.
+    --max-w: min(75rem, 100vw - 10rem);
+    --max-h: 100dvh - 7rem - #{$caption-height};
+
+    @include mobile-only {
+        --max-w: 100vw - 2rem;
+        --max-h: 100dvh - 8rem - #{$caption-height};
+    }
+}
+
+.card {
+    margin: 0;
+    padding: $card-padding $card-padding 0;
+    border-radius: 12px;
+    background: var(--background-color);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+// Largest size that fits both limits at the photo's aspect ratio (--ratio
+// comes from PhotoTile). Lightbox.tsx's sizesFor mirrors this.
+.frame {
+    position: relative;
+    width: min(var(--max-w) - 2 * #{$card-padding}, (var(--max-h)) * var(--ratio));
+    border-radius: 6px;
+}
+
+.preload {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.caption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: $caption-height;
+    padding: 0 0.15rem;
+    font-size: 0.85rem;
+    color: rgba($text-color, 0.7);
+}
+
+.title {
+    font-weight: 600;
+    color: $text-color;
+}
+
+.count {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.close,
+.nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $control;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+        color: white;
+    }
+}
+
+.close {
+    top: 0.75rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 2rem;
+}
+
+.nav {
+    top: 50%;
+    width: 3.5rem;
+    height: 5rem;
+    margin-top: -2.5rem;
+    font-size: 3rem;
+
+    // Phones swipe up and down instead.
+    @include mobile-only {
+        display: none;
+    }
+}
+
+.prev {
+    left: 1rem;
+}
+
+.next {
+    right: 1rem;
+}
