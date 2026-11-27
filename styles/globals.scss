@@ -21,6 +21,11 @@ $sidebar-width-desktop: 250px;
 // Colors
 $text-color: rgb(60, 66, 87); // body text (public/globals.css)
 
+// One color per kind of entry: home feed labels, heatmap race days.
+$race-color: #c2410c;
+$post-color: #4f5f94;
+$photos-color: #0f766e;
+
 // Blog posts: a centered column whose footnotes hang in the right margin at
 // $sidenote-breakpoint and up, with the column shifted left by $sidenote-shift
 // to balance them (1rem slack covers a scrollbar). Below it they open inline.

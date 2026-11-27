@@ -14,15 +14,20 @@ interface FeedEntry {
   title: string;
   href: string;
   photos?: Photo[];
-  label?: 'Race' | 'Post'; // shown at the end of the row
+  kind: Kind;
 }
+
+type Kind = 'race' | 'post' | 'photos';
+
+// Shown at the end of each row, colored per kind.
+const KIND_LABELS: Record<Kind, string> = { race: 'Race', post: 'Post', photos: 'Photos' };
 
 const raceEntries: FeedEntry[] = allRaces.map((race) => ({
   id: race.id,
   date: race.date,
   title: race.children,
   href: race.href,
-  label: 'Race',
+  kind: 'race',
 }));
 
 const photoEntries: FeedEntry[] = photoSets.map((set) => ({
@@ -31,6 +36,7 @@ const photoEntries: FeedEntry[] = photoSets.map((set) => ({
   title: set.title,
   href: '/photography',
   photos: set.photos,
+  kind: 'photos',
 }));
 
 // Blog posts live on the server (content/blog). Fetched once per page load,
@@ -42,7 +48,7 @@ function fetchPostEntries(): Promise<FeedEntry[]> {
   postsRequest ??= fetch('/api/posts')
     .then((res) => (res.ok ? res.json() : []))
     .then((posts: PostSummary[]) =>
-      posts.map(({ slug, date, title, href }) => ({ id: `post-${slug}`, date, title, href, label: 'Post' as const }))
+      posts.map(({ slug, date, title, href }) => ({ id: `post-${slug}`, date, title, href, kind: 'post' as const }))
     )
     .catch(() => []);
   return postsRequest;
@@ -68,9 +74,9 @@ export function HomeFeed() {
   return (
     <YearFeed
       entries={entries}
-      renderRow={({ id, label, ...entry }) => (
+      renderRow={({ id, kind, ...entry }) => (
         <FeedRow key={id} {...entry}>
-          {label && <span className={styles.kind}>{label}</span>}
+          <span className={`${styles.kind} ${styles[kind]}`}>{KIND_LABELS[kind]}</span>
         </FeedRow>
       )}
     />

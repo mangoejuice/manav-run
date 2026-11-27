@@ -155,7 +155,7 @@ $gap: 4px;
 .level2 { background: #8fa0c7; }
 .level3 { background: #5d6fa3; }
 .level4 { background: $ink; }
-.race { background: #c2410c; }
+.race { background: $race-color; }
 
 .legend {
     display: flex;

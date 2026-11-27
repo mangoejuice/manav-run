@@ -106,8 +106,29 @@
     }
 }
 
-// Labels races and blog posts in the home feed.
+// Labels each row's kind, colored per kind. On mobile it sits under the date.
 .kind {
     font-size: 0.8em;
-    opacity: 0.6;
+    white-space: nowrap;
 }
+
+@include mobile-only {
+    .row:has(.kind) {
+        grid-template-rows: auto 1fr;
+        row-gap: 0.15rem;
+
+        .content {
+            grid-row: 1 / span 2;
+        }
+
+        .extra {
+            grid-column: 1;
+            grid-row: 2;
+            align-self: start;
+        }
+    }
+}
+
+.race { color: $race-color; }
+.post { color: $post-color; }
+.photos { color: $photos-color; }
