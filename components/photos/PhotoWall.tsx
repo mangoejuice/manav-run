@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useRouter } from 'next/router';
 import type { PhotoSet } from '../../photo_registry';
 import { formatDate, formatLongDate } from '../../utils/formatDate';
 import { PhotoTile } from './PhotoTile';
@@ -8,9 +9,10 @@ import styles from './PhotoWall.module.scss';
 
 // Masonry wall: 4 columns on desktop, 2 on mobile. Each photo shows its set's
 // title and date on hover (desktop); the first photo of a set also gets a
-// caption underneath on mobile. Clicking a photo opens it full size.
+// caption underneath on mobile. Clicking a photo opens it full size, and
+// /photography?set=<id> (linked from the home feed) opens that set's first.
 export function PhotoWall({ sets }: { sets: PhotoSet[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const router = useRouter();
 
   // Real photos open in the lightbox; placeholders (no src) don't.
   const { tiles, viewable } = useMemo(() => {
@@ -23,6 +25,19 @@ export function PhotoWall({ sets }: { sets: PhotoSet[] }) {
     );
     return { tiles, viewable };
   }, [sets]);
+
+  const [openIndex, setOpenIndex] = useState<number | null>(() => {
+    const i = viewable.findIndex(({ set }) => set.id === router.query.set);
+    return i >= 0 ? i : null;
+  });
+
+  // Closing drops ?set= so a refresh or a later visit doesn't reopen it.
+  const onChange = (index: number | null) => {
+    setOpenIndex(index);
+    if (index === null && router.query.set) {
+      router.replace(router.pathname, undefined, { shallow: true, scroll: false });
+    }
+  };
 
   return (
     <>
@@ -60,7 +75,7 @@ export function PhotoWall({ sets }: { sets: PhotoSet[] }) {
           );
         })}
       </div>
-      <Lightbox items={viewable} index={openIndex} onChange={setOpenIndex} />
+      <Lightbox items={viewable} index={openIndex} onChange={onChange} />
     </>
   );
 }

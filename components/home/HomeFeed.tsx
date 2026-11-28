@@ -34,7 +34,7 @@ const photoEntries: FeedEntry[] = photoSets.map((set) => ({
   id: set.id,
   date: set.date,
   title: set.title,
-  href: '/photography',
+  href: `/photography?set=${set.id}`,
   photos: set.photos,
   kind: 'photos',
 }));
