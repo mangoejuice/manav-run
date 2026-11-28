@@ -93,7 +93,12 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      // showModal focuses the × button, which phones then outline. Focus the
+      // dialog instead; Tab still reaches the buttons, with their focus ring.
+      dialog.focus();
+    }
     return () => {
       animation.current?.cancel();
       if (dialog.open) dialog.close();
@@ -139,6 +144,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      tabIndex={-1}
       data-dismiss
       aria-label={current ? `${current.item.set.title}, photo ${current.position}` : undefined}
       onClose={() => onChange(null)}
@@ -175,7 +181,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
             </div>
           )}
 
-          <button type="button" className={styles.close} onClick={() => onChange(null)} aria-label="Close" autoFocus>
+          <button type="button" className={styles.close} onClick={() => onChange(null)} aria-label="Close">
             ×
           </button>
           {hasMany && (

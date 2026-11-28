@@ -92,6 +92,10 @@ $control: rgba(255, 255, 255, 0.85);
     font-variant-numeric: tabular-nums;
 }
 
+.dialog:focus {
+    outline: none;
+}
+
 .close,
 .nav {
     position: absolute;
