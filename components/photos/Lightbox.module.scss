@@ -76,13 +76,26 @@ $control: rgba(255, 255, 255, 0.85);
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    height: $caption-height;
-    padding: 0 0.15rem;
+    // Takes the photo's width instead of setting the card's, so a long title
+    // wraps rather than widening the card past the photo.
+    box-sizing: border-box;
+    width: 0;
+    min-width: 100%;
+    min-height: $caption-height;
+    padding: 0.4rem 0.15rem;
     font-size: 0.85rem;
+    line-height: 1.3;
     color: rgba($text-color, 0.7);
+
+    > * {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
 }
 
 .title {
+    flex-shrink: 1;
+    white-space: normal;
     font-weight: 600;
     color: $text-color;
 }
