@@ -2,7 +2,6 @@ import React from 'react';
 import Head from 'next/head';
 import { renderers } from '@markdoc/markdoc';
 import type { GetServerSideProps } from 'next';
-import { getFlagValues } from '../../flags';
 import { getPost, type Post } from '../../lib/blog';
 import { BLOG_COMPONENTS } from '../../markdoc/schema';
 import { formatLongDate } from '../../utils/formatDate';
@@ -13,9 +12,9 @@ interface PostProps {
   post: Post;
 }
 
-// 404 unless the `blog` flag is on and the post exists (drafts only in dev).
-export const getServerSideProps: GetServerSideProps<PostProps> = async ({ req, params }) => {
-  const post = (await getFlagValues(req)).blog && getPost(String(params.slug));
+// 404 unless the post exists (drafts only in dev).
+export const getServerSideProps: GetServerSideProps<PostProps> = async ({ params }) => {
+  const post = getPost(String(params.slug));
   if (!post) {
     return { notFound: true };
   }

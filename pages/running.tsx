@@ -4,7 +4,6 @@ import type { GetServerSideProps } from 'next';
 import { allRaces } from '../race_registry';
 import raceStats from '../race_stats.json';
 import runMiles from '../run_miles.json';
-import { getFlagValues } from '../flags';
 import { HEATMAP_START } from '../utils/heatmapStart';
 import { FeedRow } from '../components/home/FeedRow';
 import { RaceTimes, RaceTimesHeader } from '../components/running/RaceTimes';
@@ -17,11 +16,7 @@ interface RunningProps {
   today: string; // YYYY-MM-DD in New York, so the heatmap blanks future days
 }
 
-// 404 unless the `photos` flag is on.
-export const getServerSideProps: GetServerSideProps<RunningProps> = async ({ req }) => {
-  if (!(await getFlagValues(req)).photos) {
-    return { notFound: true };
-  }
+export const getServerSideProps: GetServerSideProps<RunningProps> = async () => {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   return { props: { today } };
 };

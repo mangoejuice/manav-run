@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { allRaces } from '../../race_registry';
 import photoSets, { type Photo } from '../../photo_registry';
 import type { PostSummary } from '../../lib/blog';
-import { useFlags } from '../../utils/useFlags';
 import { FeedRow } from './FeedRow';
 import { YearFeed } from './YearFeed';
 
@@ -39,9 +38,7 @@ const photoEntries: FeedEntry[] = photoSets.map((set) => ({
   kind: 'photos',
 }));
 
-// Blog posts live on the server (content/blog). Fetched once per page load,
-// alongside the flags rather than after them; /api/posts 404s when the
-// `blog` flag is off, which leaves the list empty.
+// Blog posts live on the server (content/blog). Fetched once per page load.
 let postsRequest: Promise<FeedEntry[]> | null = null;
 
 function fetchPostEntries(): Promise<FeedEntry[]> {
@@ -64,12 +61,10 @@ function usePostEntries(): FeedEntry[] {
   return entries;
 }
 
-// Every race, plus photo sets when the `photos` flag is on and blog posts when
-// the `blog` flag is on.
+// Every race, photo set and blog post.
 export function HomeFeed() {
-  const flags = useFlags();
   const postEntries = usePostEntries();
-  const entries = [...raceEntries, ...(flags.photos ? photoEntries : []), ...(flags.blog ? postEntries : [])];
+  const entries = [...raceEntries, ...photoEntries, ...postEntries];
 
   return (
     <YearFeed

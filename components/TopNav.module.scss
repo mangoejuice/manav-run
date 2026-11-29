@@ -24,19 +24,6 @@
     }
 }
 
-.homeButton {
-    font-weight: lighter;
-    text-decoration: none;
-}
-
-.homeButton:hover {
-    font-weight: normal;
-}
-
-.active {
-    font-weight: normal;
-}
-
 .tabs {
     display: flex;
     gap: 1.5rem;
@@ -70,11 +57,6 @@
     display: flex;
     gap: 1rem;
     padding: 0;
-}
-
-.wordmark {
-    font-weight: 500;
-    text-decoration: none;
 }
 
 .icons {

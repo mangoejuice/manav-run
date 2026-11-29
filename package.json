@@ -10,11 +10,9 @@
     "photo-set": "node scripts/photo-set.mjs"
   },
   "dependencies": {
-    "@flags-sdk/vercel": "^1.6.0",
     "@markdoc/markdoc": "^0.5.14",
     "@markdoc/next.js": "^0.7.0",
     "@vercel/analytics": "^1.5.0",
-    "flags": "^4.4.0",
     "js-yaml": "^4.3.2",
     "leaflet": "^1.9.4",
     "leaflet-gpx": "^2.1.2",

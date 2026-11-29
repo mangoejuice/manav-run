@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import type { PhotoSet } from '../../photo_registry';
 import { formatDate, formatLongDate } from '../../utils/formatDate';
@@ -26,10 +26,15 @@ export function PhotoWall({ sets }: { sets: PhotoSet[] }) {
     return { tiles, viewable };
   }, [sets]);
 
-  const [openIndex, setOpenIndex] = useState<number | null>(() => {
-    const i = viewable.findIndex(({ set }) => set.id === router.query.set);
-    return i >= 0 ? i : null;
-  });
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  // The page is static, so the query only arrives once the router is ready.
+  const { set: setId } = router.query;
+  useEffect(() => {
+    if (!router.isReady || !setId) return;
+    const i = viewable.findIndex(({ set }) => set.id === setId);
+    if (i >= 0) setOpenIndex(i);
+  }, [router.isReady, setId, viewable]);
 
   // Closing drops ?set= so a refresh or a later visit doesn't reopen it.
   const onChange = (index: number | null) => {

@@ -2,17 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
-import type { FlagValues } from '../flags';
-import { useFlags } from '../utils/useFlags';
-
 import styles from './TopNav.module.scss';
 
-// Each tab shows when its flag is on (Home whenever any other tab does).
-const TABS: { href: string; label: string; flag?: keyof FlagValues }[] = [
+const TABS = [
   { href: '/', label: 'Home' },
-  { href: '/running', label: 'Running', flag: 'photos' },
-  { href: '/photography', label: 'Photography', flag: 'photos' },
-  { href: '/blog', label: 'Blog', flag: 'blog' },
+  { href: '/running', label: 'Running' },
+  { href: '/photography', label: 'Photography' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 // The Blog tab stays active on post pages.
@@ -20,41 +16,21 @@ function isActive(pathname: string, href: string) {
   return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 }
 
-interface TopNavProps {
-  children: React.ReactNode;
-  isMobile: boolean;
-}
-
-export function TopNav({ children, isMobile }: TopNavProps) {
+export function TopNav({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const active = router.pathname === '/';
-  const flags = useFlags();
-  const tabs = TABS.filter((tab) => !tab.flag || flags[tab.flag]);
 
   return (
     <nav className={styles.nav}>
-      <div className={styles.leftItems}>
-        {tabs.length > 1 ? (
-          <div className={styles.tabs}>
-            {tabs.map((tab) => (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                className={`${styles.tab} ${isActive(router.pathname, tab.href) ? styles.activeTab : ''}`}
-              >
-                {tab.label}
-              </Link>
-            ))}
-          </div>
-        ) : isMobile ? (
-          <Link href="/" className={styles.wordmark}>
-            manav.run
+      <div className={styles.tabs}>
+        {TABS.map((tab) => (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={`${styles.tab} ${isActive(router.pathname, tab.href) ? styles.activeTab : ''}`}
+          >
+            {tab.label}
           </Link>
-        ) : (
-          <Link href="/" className={`${styles.homeButton} ${active ? styles.active : ""}`}>
-            Home
-          </Link>
-        )}
+        ))}
       </div>
       <section className={styles.section}>{children}</section>
       <div className={styles.icons}>

@@ -143,17 +143,11 @@ control order. Alt text can be filled in on each photo's `alt` field in
 Make sure a dev server is running so the page can be previewed:
 
 - If something is already listening on port 3000
-  (`lsof -iTCP:3000 -sTCP:LISTEN`), check it has the flags on:
-  `curl -s localhost:3000/api/flags` should show `"blog":true` for a post
-  (and `"photos":true` for the Running page or a photo set). If it does, reuse it.
-  If not, tell the user it's running without the flags and offer to restart it
-  rather than killing it unasked.
-- Otherwise start it in the background, with both flags on, so it keeps
-  running after this turn:
-  `PHOTOS_FLAG_OVERRIDE=true BLOG_FLAG_OVERRIDE=true npm run dev`.
-  In a Rex terminal (`$REX_SESSION` set), open it in its own window so the
-  user can see the logs:
-  `rex window new -s "$REX_SESSION" "Dev server" --focus=false --keep-open -c "$PWD" -- env PHOTOS_FLAG_OVERRIDE=true BLOG_FLAG_OVERRIDE=true npm run dev`.
+  (`lsof -iTCP:3000 -sTCP:LISTEN`), reuse it.
+- Otherwise start it in the background so it keeps running after this turn:
+  `npm run dev`. In a Rex terminal (`$REX_SESSION` set), open it in its own
+  window so the user can see the logs:
+  `rex window new -s "$REX_SESSION" "Dev server" --focus=false --keep-open -c "$PWD" -- npm run dev`.
   Otherwise run it with Bash's `run_in_background`.
 - Wait until the new page returns 200 (`curl -s -o /dev/null -w '%{http_code}' localhost:3000/<path>`,
   polling for up to ~30s) before handing off. If it doesn't, show the error

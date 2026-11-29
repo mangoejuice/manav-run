@@ -92,7 +92,7 @@ export default function MyApp({ Component, pageProps }: AppProps<MyAppProps>) {
         <link rel="icon" href="/icons/black-cat.png" />
       </Head>
       <Analytics />
-      <TopNav isMobile={isMobile}>
+      <TopNav>
         <></>
       </TopNav>
       <div className={styles.page}>
