@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { allRaces } from '../../race_registry';
 import photoSets, { type Photo } from '../../photo_registry';
 import type { PostSummary } from '../../lib/blog';
@@ -38,32 +38,12 @@ const photoEntries: FeedEntry[] = photoSets.map((set) => ({
   kind: 'photos',
 }));
 
-// Blog posts live on the server (content/blog). Fetched once per page load.
-let postsRequest: Promise<FeedEntry[]> | null = null;
-
-function fetchPostEntries(): Promise<FeedEntry[]> {
-  postsRequest ??= fetch('/api/posts')
-    .then((res) => (res.ok ? res.json() : []))
-    .then((posts: PostSummary[]) =>
-      posts.map(({ slug, date, title, href }) => ({ id: `post-${slug}`, date, title, href, kind: 'post' as const }))
-    )
-    .catch(() => []);
-  return postsRequest;
-}
-
-function usePostEntries(): FeedEntry[] {
-  const [entries, setEntries] = useState<FeedEntry[]>([]);
-  useEffect(() => {
-    let active = true;
-    fetchPostEntries().then((list) => active && setEntries(list));
-    return () => { active = false; };
-  }, []);
-  return entries;
-}
-
-// Every race, photo set and blog post.
-export function HomeFeed() {
-  const postEntries = usePostEntries();
+// Every race, photo set and blog post. Posts are read from content/blog at
+// build time by the home page's getStaticProps.
+export function HomeFeed({ posts }: { posts: PostSummary[] }) {
+  const postEntries: FeedEntry[] = posts.map(({ slug, date, title, href }) => ({
+    id: `post-${slug}`, date, title, href, kind: 'post',
+  }));
   const entries = [...raceEntries, ...photoEntries, ...postEntries];
 
   return (

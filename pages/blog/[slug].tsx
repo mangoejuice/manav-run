@@ -1,8 +1,8 @@
 import React from 'react';
 import Head from 'next/head';
 import { renderers } from '@markdoc/markdoc';
-import type { GetServerSideProps } from 'next';
-import { getPost, type Post } from '../../lib/blog';
+import type { GetStaticPaths, GetStaticProps } from 'next';
+import { getPost, getPostSummaries, type Post } from '../../lib/blog';
 import { BLOG_COMPONENTS } from '../../markdoc/schema';
 import { formatLongDate } from '../../utils/formatDate';
 
@@ -12,8 +12,14 @@ interface PostProps {
   post: Post;
 }
 
-// 404 unless the post exists (drafts only in dev).
-export const getServerSideProps: GetServerSideProps<PostProps> = async ({ params }) => {
+// Every post is built ahead of time; anything else 404s. Drafts only exist
+// in dev, where these run on each request.
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: getPostSummaries().map(({ slug }) => ({ params: { slug } })),
+  fallback: false,
+});
+
+export const getStaticProps: GetStaticProps<PostProps> = async ({ params }) => {
   const post = getPost(String(params.slug));
   if (!post) {
     return { notFound: true };

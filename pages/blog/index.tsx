@@ -1,6 +1,6 @@
 import React from 'react';
 import Head from 'next/head';
-import type { GetServerSideProps } from 'next';
+import type { GetStaticProps } from 'next';
 import { getPostSummaries, type PostSummary } from '../../lib/blog';
 import { FeedRow } from '../../components/home/FeedRow';
 import { YearFeed } from '../../components/home/YearFeed';
@@ -9,7 +9,7 @@ interface BlogProps {
   posts: PostSummary[];
 }
 
-export const getServerSideProps: GetServerSideProps<BlogProps> = async () => ({
+export const getStaticProps: GetStaticProps<BlogProps> = async () => ({
   props: { posts: getPostSummaries() },
 });
 

@@ -13,8 +13,8 @@ import { BLOG_CONFIG } from '../markdoc/schema';
 //   draft: true   # optional; drafts only show in `next dev`
 //   ---
 //
-// Server-only: read by getServerSideProps and /api/posts, and bundled into
-// those functions via outputFileTracingIncludes in next.config.js.
+// Read at build time by the home and blog pages' getStaticProps (and on
+// every request in dev).
 const POSTS_DIR = path.join(process.cwd(), 'content/blog');
 
 export interface PostSummary {
@@ -51,7 +51,7 @@ function readPost(file: string): { post: Post; draft: boolean } {
   }
   const errors = Markdoc.validate(ast, BLOG_CONFIG).filter((e) => e.error.level === 'critical');
   if (errors.length) throw fail(errors.map((e) => e.error.message).join('; '));
-  // Round-trip through JSON: getServerSideProps only serializes plain objects,
+  // Round-trip through JSON: getStaticProps only serializes plain objects,
   // and Markdoc's Tag is a class (@markdoc/next.js does the same).
   const content = JSON.parse(JSON.stringify(Markdoc.transform(ast, BLOG_CONFIG)));
   return {
@@ -60,8 +60,8 @@ function readPost(file: string): { post: Post; draft: boolean } {
   };
 }
 
-// Loaded once per server instance in production; re-read on every request in
-// dev so edits show up on refresh.
+// Loaded once per build in production; re-read on every request in dev so
+// edits show up on refresh.
 let cache: Post[] | null = null;
 
 function loadPosts(): Post[] {
