@@ -14,17 +14,15 @@ In retrospect, a combination of "running scared", an ill-timed bathroom break, a
 
 ### Training
 
-I registered for this race after deferring this year's NYC Marathon. I got a lower back injury in the gym in September, and felt I was behind enough on my plan that I wouldn't have the marathon I was looking for.
-
-I was already in half-marathon shape, so I looked around for an early winter race once my back healed up.
+I registered for this race after deferring this year's NYC Marathon. I got a lower back injury in the gym in September, and felt I was behind enough on my plan that I wouldn't have the marathon I was looking for. I was already in half-marathon shape, so I looked around for an early winter race once my back healed up.
 
 I used the same 80/20 Endurance plan that I used for Jersey City. I kept the speed workouts and long runs, and did the easy runs when I was in the mood. I was able to get quality hill work in from the various bridges around Long Island City. My peak week ended up at 25 miles.
 
 ### Pre-race
 
-Day of, it was an early morning as usual. I got a dump in at home, then took a short subway ride and walk to the start village. There was a long line for bib pickup, which wasn't pleasant in the chilly weather.
+Day of, it was an early morning as usual. I got a dump in at home, then took a short subway ride and walk to the start village. There was a long line for bib pickup, which wasn't pleasant in the chilly weather. I hit the porta-potty before entering the corrals. 
 
-I hit the porta-potty before entering the corrals. The pre-race logistics were relaxed overall. I definitely prefer "smaller" races since you can just walk into your corral with minimal logistics.
+The pre-race logistics were relaxed overall. I definitely prefer "smaller" races since you can just walk into your corral with minimal logistics.
 
 ### Race
 
@@ -32,11 +30,11 @@ My rough plan was to start at a 10:30-10:45 pace for the first 5k and get about 
 
 After starting, I ran the first 3-4 miles faster than I planned. I definitely could have started further back to avoid getting caught up in other runners passing me, but there was also a mix of adrenaline and trickiness pacing over the hills. I wasn't too worried, I was still running an easy pace and managed to bring my heart rate down after each hill.
 
-Harlem Hill is definitely the killer hill on the course, but the entire west side of Central Park is challenging given the persistent rollers. That being said, I felt warmed up and comfortable after my first pass of Harlem Hill.
+I felt warmed up and comfortable after my first pass of Harlem Hill. Harlem Hill is definitely the killer hill on the course, but the entire west side of Central Park is challenging given the persistent rollers. 
 
-I had to stop for a bathroom break around mile five. I lost about two minutes here, which was unfortunate.
+I had to stop for a bathroom break around mile five. I lost about two minutes here. This was unfortunate, but I also felt a lot more comfortable after the stop.
 
-I was conservative starting the second lap, being cautious of Cat Hill into Harlem Hill into the rollers on the west side. In retrospect, I could have pushed these miles by around 10-20s/mile and still felt in control.
+I started the second lap conservatively, being cautious of Cat Hill into Harlem Hill into the rollers on the west side. In retrospect, I could have pushed these miles by around 10-20s/mile and still felt in control.
 
 Around mile 11, I realized I was on the slower side and had a lot left in the tank. I picked up my pace to around 9 min/mile and felt strong through the finish.
 
