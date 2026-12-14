@@ -1,5 +1,5 @@
 ---
-title: Big Apple Half
+title: NYCRUNS Big Apple Half Marathon
 ---
 
 # {% $markdoc.frontmatter.title %}
