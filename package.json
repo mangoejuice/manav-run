@@ -7,6 +7,7 @@
     "race-stats": "node scripts/race-stats.mjs",
     "strava-auth": "node scripts/strava-auth.mjs",
     "strava-sync": "node scripts/strava-sync.mjs",
+    "race-sync": "node scripts/race-sync.mjs",
     "photo-set": "node scripts/photo-set.mjs"
   },
   "dependencies": {

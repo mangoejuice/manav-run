@@ -3,6 +3,13 @@ const items = [
         title: '2026',
         links: [
             {
+                id: '2026-12-13-big-apple-half',
+                href: '/running/2026-12-13-big-apple-half',
+                children: 'Big Apple Half',
+                gpxfile: 'Big_Apple_Half.gpx',
+                date: '2026-12-13'
+            },
+            {
                 id: '2026-04-19-jersey-city-half',
                 href: '/running/2026-04-19-jersey-city-half',
                 children: 'Jersey City Half Marathon',
@@ -117,7 +124,7 @@ const items = [
                 gpxfile: 'Al_Gordon_4M.gpx',
                 date: '2024-02-24'
             },
-        ],
+        ]
     },
 ];
 
