@@ -24,8 +24,8 @@ them; they can type their own via "Other". Don't ask for anything you can derive
 If the race is on Strava, it can be added from there instead: tag the run as
 a Race on Strava (Edit activity → Run type → Race), then run
 `npm run race-sync`. It writes the GPX, registry entry, stub page and stats
-in one go, naming it from the Strava title, so rename it (page title,
-registry `children`, and slug if needed) to the official name. The daily
+in one go, as a draft, naming it from the Strava title, so rename it (page
+title, registry `children`, and slug if needed) to the official name. The daily
 Strava workflow does the same and opens a pull request. Use the steps below
 for races that aren't on Strava, or when the user has a GPX file to hand.
 

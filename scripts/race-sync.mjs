@@ -7,8 +7,10 @@
 //   pages/running/<slug>.md           a stub for the write-up
 //   race_stats.json                   via scripts/race-stats.mjs
 //
-// The name comes from the Strava title, so check it (and the slug, which
-// becomes the URL) before publishing. Races listed in race-sync-ignore.json
+// New races start as drafts (`draft: true` in the registry), so nothing is
+// published until the write-up is done and the flag removed. The name comes
+// from the Strava title, so check it (and the slug, which becomes the URL)
+// before publishing. Races listed in race-sync-ignore.json
 // are skipped. Run with `npm run race-sync`; the daily Strava workflow runs it
 // too and opens a pull request when it finds one. Strava credentials: see
 // scripts/strava.mjs.
@@ -102,7 +104,7 @@ for (const activity of found) {
     writeFileSync(page, `---\ntitle: ${name}\n---\n\n# {% $markdoc.frontmatter.title %}\n\n### Training\n\n### Race day\n`);
   }
 
-  races.push({ id, href: `/running/${id}`, children: name, gpxfile, date, draft: false });
+  races.push({ id, href: `/running/${id}`, children: name, gpxfile, date, draft: true });
   added.push({ id, name, date, page, gpxfile, url: `https://www.strava.com/activities/${activity.id}` });
 }
 
