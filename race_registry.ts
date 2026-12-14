@@ -19,8 +19,7 @@ const items: { title: string; links: Race[] }[] = [
                 href: '/running/2026-12-13-big-apple-half',
                 children: 'NYCRUNS Big Apple Half Marathon',
                 gpxfile: 'Big_Apple_Half.gpx',
-                date: '2026-12-13',
-                draft: true
+                date: '2026-12-13'
             },
             {
                 id: '2026-04-19-jersey-city-half',
