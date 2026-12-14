@@ -67,6 +67,10 @@ Create:
      in the right place — groups are newest year first.
    - Within a group, entries are newest first; insert by date.
    - Match the file's 4-space indentation and trailing commas.
+   - Add `draft: true` (after `date`, with a comma after the date) to keep the
+     race off the site until the write-up is ready: drafts show in
+     `npm run dev` only, and their page 404s in production. Ask whether it
+     should start as a draft (default yes); remove the line to publish.
 
 3. **Page**: `pages/running/<slug>.md`:
    ```md
@@ -171,7 +175,8 @@ Finish with a short summary:
 - The preview URL, now live: `http://localhost:3000/running/<slug>`,
   `http://localhost:3000/blog/<slug>` or `http://localhost:3000/photography`, and where the dev server is running
   (reused, Rex window, or background task).
-- Any follow-up left (drop in the GPX + `npm run race-stats`; flip `draft`
-  when ready to publish).
+- Any follow-up left (drop in the GPX + `npm run race-stats`; remove
+  `draft` from the post's frontmatter or the race's registry entry when
+  ready to publish).
 
 Don't commit; the user will commit when the write-up or photo set is ready.

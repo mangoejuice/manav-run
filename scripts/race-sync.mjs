@@ -22,15 +22,18 @@ const GPX_DIR = 'public/gpx-files';
 const PAGES_DIR = 'pages/running';
 const RACE_WORKOUT_TYPE = 1;
 
-// race_registry.ts holds year groups of { id, href, children, gpxfile, date }.
-// It's rewritten from the parsed entries, so check nothing else is in there.
+// race_registry.ts holds year groups of { id, href, children, gpxfile, date,
+// draft? }. The `items` array is rewritten from the parsed entries, so check
+// nothing else is in there; the code around it is kept as is.
 const source = readFileSync(REGISTRY, 'utf8');
-const itemsEnd = source.indexOf('\n];\n');
-const entryPattern = /\{\s*id: '([^']*)',\s*href: '([^']*)',\s*children: '((?:[^'\\]|\\.)*)',\s*gpxfile: '([^']*)',\s*date: '([^']*)'\s*\}/g;
-const races = [...source.slice(0, itemsEnd).matchAll(entryPattern)].map(([, id, href, children, gpxfile, date]) => ({
-  id, href, children: children.replace(/\\(.)/g, '$1'), gpxfile, date,
+const itemsStart = source.indexOf('const items');
+const listStart = source.indexOf('= [\n', itemsStart) + 4;
+const itemsEnd = source.indexOf('\n];\n', listStart);
+const entryPattern = /\{\s*id: '([^']*)',\s*href: '([^']*)',\s*children: '((?:[^'\\]|\\.)*)',\s*gpxfile: '([^']*)',\s*date: '([^']*)'(,\s*draft: true)?\s*\}/g;
+const races = [...source.slice(listStart, itemsEnd).matchAll(entryPattern)].map(([, id, href, children, gpxfile, date, draft]) => ({
+  id, href, children: children.replace(/\\(.)/g, '$1'), gpxfile, date, draft: Boolean(draft),
 }));
-if (itemsEnd < 0 || races.length !== (source.match(/\bid: '/g) ?? []).length) {
+if (itemsStart < 0 || itemsEnd < 0 || races.length !== (source.match(/\bid: '/g) ?? []).length) {
   console.error(`${REGISTRY} has a shape this script doesn't recognize; add the race by hand (see /post).`);
   process.exit(1);
 }
@@ -99,7 +102,7 @@ for (const activity of found) {
     writeFileSync(page, `---\ntitle: ${name}\n---\n\n# {% $markdoc.frontmatter.title %}\n\n### Training\n\n### Race day\n`);
   }
 
-  races.push({ id, href: `/running/${id}`, children: name, gpxfile, date });
+  races.push({ id, href: `/running/${id}`, children: name, gpxfile, date, draft: false });
   added.push({ id, name, date, page, gpxfile, url: `https://www.strava.com/activities/${activity.id}` });
 }
 
@@ -115,11 +118,11 @@ const groups = years.map((year) => {
                 href: ${quote(race.href)},
                 children: ${quote(race.children)},
                 gpxfile: ${quote(race.gpxfile)},
-                date: ${quote(race.date)}
+                date: ${quote(race.date)}${race.draft ? ',\n                draft: true' : ''}
             },`);
   return `    {\n        title: '${year}',\n        links: [\n${links.join('\n')}\n        ]\n    },`;
 });
-writeFileSync(REGISTRY, `const items = [\n${groups.join('\n')}${source.slice(itemsEnd)}`);
+writeFileSync(REGISTRY, `${source.slice(0, listStart)}${groups.join('\n')}${source.slice(itemsEnd)}`);
 
 execFileSync('node', ['scripts/race-stats.mjs'], { stdio: 'inherit' });
 

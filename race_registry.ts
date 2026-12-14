@@ -1,4 +1,16 @@
-const items = [
+// Every race, grouped by year (newest first). A race with `draft: true` only
+// shows in `next dev`: production leaves it out of every list, and
+// next.config.ts makes its page 404, until the flag is removed.
+export interface Race {
+    id: string;
+    href: string;
+    children: string;
+    gpxfile: string;
+    date: string;
+    draft?: boolean;
+}
+
+const items: { title: string; links: Race[] }[] = [
     {
         title: '2026',
         links: [
@@ -7,7 +19,8 @@ const items = [
                 href: '/running/2026-12-13-big-apple-half',
                 children: 'Big Apple Half',
                 gpxfile: 'Big_Apple_Half.gpx',
-                date: '2026-12-13'
+                date: '2026-12-13',
+                draft: true
             },
             {
                 id: '2026-04-19-jersey-city-half',
@@ -128,7 +141,16 @@ const items = [
     },
 ];
 
-export default items;
+const showDrafts = process.env.NODE_ENV !== 'production';
 
-// Every race, flattened out of the year groups.
-export const allRaces = items.flatMap((year) => year.links);
+const published = items
+    .map((year) => ({ ...year, links: year.links.filter((race) => showDrafts || !race.draft) }))
+    .filter((year) => year.links.length > 0);
+
+export default published;
+
+// Every race to show, flattened out of the year groups.
+export const allRaces = published.flatMap((year) => year.links);
+
+// Drafts, whatever the environment; next.config.ts hides their pages.
+export const draftRaces = items.flatMap((year) => year.links).filter((race) => race.draft);
