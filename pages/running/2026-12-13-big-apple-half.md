@@ -20,7 +20,7 @@ I used the same 80/20 Endurance plan that I used for Jersey City. I kept the spe
 
 ### Pre-race
 
-Day of, it was an early morning as usual. I got a dump in at home, then took a short subway ride and walk to the start village. There was a long line for bib pickup, which wasn't pleasant in the chilly weather. I hit the porta-potty before entering the corrals. 
+Day of, it was an early morning as usual. I got a dump in at home, then took a short subway ride and walk to the start village. There was a long line for bib pickup, which wasn't pleasant in the chilly weather, but my partner very graciously braved the morning with me. I hit the porta-potty before entering the corrals. 
 
 The pre-race logistics were relaxed overall. I definitely prefer "smaller" races since you can just walk into your corral with minimal logistics.
 
