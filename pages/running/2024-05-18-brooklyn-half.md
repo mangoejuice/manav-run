@@ -28,12 +28,12 @@ The way back was uphill, but I felt good. I was happy that my legs weren't tight
 ### Park loop: Miles 4-7
 I took a gel around mile four, and ran through a sprinkler which felt very nice. I took Battle Pass Hill by effort, which was very manageable (and I knew what to expect from Al Gordon). My favorite sign of the course was here ("This is hill-arious").
 
-Weirdly, I felt some chest pain around the top of the hill (mile 5). This was a new experience, so I slowed down. I was able to through it, but it was still weird since I felt very good otherwise. I picked things back up through miles six and seven. I grabbed an extra SIS gel from the table at mile seven.
+Weirdly, I felt some chest pain around the top of the hill (mile 5). This was a new experience, so I slowed down. I was able to work through it, but it was still weird since I felt very good otherwise. I picked things back up through miles six and seven. I grabbed an extra SIS gel from the table at mile seven.
 
 ### Too close to the sun: Miles 7-9
 I left the park feeling awesome, and felt confident about finishing the race strong. A lot of my research before suggested that the next segment was the "party in the back" due to the slight downhill finish to the end.
 
-I took the small uphill to Ocean Parkway, which was very exposed to the sun. I started feeling very warm, and my effort (and probably heartrate) started to suffer through the next portion. Ocean Parkway is wide open with minimal tree cover, and the increasing temperatures were definitely getting to me.
+I took the small uphill to Ocean Parkway, which was very exposed to the sun. I started feeling very warm, and my effort (and probably heart-rate) started to suffer through the next portion. Ocean Parkway is wide open with minimal tree cover, and the increasing temperatures were definitely getting to me.
 
 I took my next gel around mile 8.5, which was a little earlier than I was planning. I was hoping this would help, along with the endurance drinks I was grabbing from the tables.
 
@@ -42,11 +42,10 @@ I ended up walking around the nine mile marker, figuring I could resume and just
 
 I took every water table and sprinkler, and dumped water on my neck whenever I got a chance. I walk-ran the remainder of the race. I took the extra gel I had grabbed earlier at mile eleven.
 
-
 ### Ocean view: Miles 13-end
 I managed to wrap up the last mile with a bit more dignity. At this point, my quads were burning and not doing much. I assumed if I collapsed someone would wheel me across the finish.
 
-I made a big effort passing the cyclone, and rounding the corner to see the ocean was pretty cool. I sprinted across the finish and was happy the race was over.
+I made a big effort passing the Cyclone, and rounding the corner to see the ocean was pretty cool. I sprinted across the finish and was happy the race was over.
 
 ### Post-race
 Afterwards, I left with very wobbly legs. There was a long walk to the medals, with some stairs to go down (:pain:). I hit the recovery tent and stretched out my quads. I met a nice guy on the line for the tent, and we traded Stravas.
