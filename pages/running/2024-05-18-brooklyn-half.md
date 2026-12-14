@@ -54,7 +54,7 @@ Afterwards, I left with very wobbly legs. There was a long walk to the medals, w
 I picked up my bag and left with my parents. I didn't eat anything substantial since I didn't have much of an appetite, which was a mistake in retrospect.
 
 ### Reflections
-Overall, I was disappointed in the result. I wasn't expecting to walk any part of the race, especially that early.
+Overall, I am disappointed in the result. I wasn't expecting to walk any part of the race, especially that early.
 
 I ran the first part with a relatively conservative pace, but looking back the effort was still too high given the overall conditions. At the risk of making excuses, the late start and heat played a role in the outcome.
 
