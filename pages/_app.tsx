@@ -98,7 +98,7 @@ export default function MyApp({ Component, pageProps }: AppProps<MyAppProps>) {
       <div className={styles.page}>
         {/* The race sidebars only appear on race pages */}
         <SideNav shouldHide={isMobile || !raceID} />
-        <main className={`${styles.mainContent} ${raceID ? '' : styles.wide}`}>
+        <main className={`${styles.mainContent} ${raceID ? styles.racePage : styles.wide}`}>
           <Component {...pageProps} />
         </main>
         {(raceID && !isMobile) ? <BlogSidebar raceID={raceID} /> : null}

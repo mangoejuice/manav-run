@@ -41,6 +41,11 @@
     }
 }
 
+// Race write-ups: links to other races take the race color from the home feed.
+.racePage :global(a[href^="/running/"]) {
+    color: $race-color;
+}
+
 // Pages without the race sidebars (home, photography): full-width column
 .mainContent.wide {
     :global(h1) {
