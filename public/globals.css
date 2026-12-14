@@ -27,8 +27,10 @@ h1 {
   font-size: 40px;
 }
 
+/* Room above to separate sections; less below, so the heading sits with
+   its text. */
 h2 {
-  margin: 1.5em 0;
+  margin: 1.5em 0 0.5em;
 }
 
 a {
