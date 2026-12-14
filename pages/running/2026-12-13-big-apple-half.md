@@ -8,7 +8,7 @@ title: NYCRUNS Big Apple Half Marathon
 
 Overall, a successful effort! While I didn't technically PR, I handled the hills of Central Park well and kept pace with my best half-marathon effort from the [Jersey City Half](/running/2026-04-19-jersey-city-half), which was a substantially flatter course.
 
-In retrospect, a combination of "running scared", an ill-timed bathroom break, and an oncoming sinus infection held me back a bit. But I'm still very satisfied with how this went and look forward to my planned races for 2027.
+In retrospect, a combination of "running scared", an ill-timed bathroom break, and an oncoming sinus infection held me back a bit. I'm still very satisfied with how this went and look forward to my planned races for 2027.
 
 ## The long version
 
