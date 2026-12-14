@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { Photo, PhotoSet } from '../../photo_registry';
 import { formatLongDate } from '../../utils/formatDate';
@@ -23,6 +23,8 @@ const SWIPE_PX = 90;
 const FLICK_PX_PER_MS = 0.35;
 const OUT_MS = 200;
 const IN_MS = 260;
+// Set once someone has swiped, so the swipe hint stops showing.
+const HINT_KEY = 'photos.swiped';
 
 // The card's rendered width (mirrors .layout/.frame in Lightbox.module.scss),
 // so the browser fetches a photo no larger than it's shown.
@@ -43,6 +45,9 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
   const drag = useRef<{ y: number; time: number } | null>(null);
   // The running slide or snap-back, if any; swipes wait for it to finish.
   const animation = useRef<Animation | null>(null);
+  // Starts hidden and checks storage after mounting, so the server render and
+  // first client render agree. Without storage it shows until the first swipe.
+  const [swiped, setSwiped] = useState(true);
   const open = index !== null;
   const hasMany = items.length > 1;
   const wrap = (i: number) => (i + items.length) % items.length;
@@ -91,6 +96,24 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
   };
 
   useEffect(() => {
+    try {
+      setSwiped(localStorage.getItem(HINT_KEY) === '1');
+    } catch {
+      setSwiped(false);
+    }
+  }, []);
+
+  const markSwiped = () => {
+    if (swiped) return;
+    setSwiped(true);
+    try {
+      localStorage.setItem(HINT_KEY, '1');
+    } catch {
+      // Private mode or blocked storage: the hint comes back next visit.
+    }
+  };
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
     if (!dialog.open) {
@@ -125,6 +148,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
     const speed = Math.abs(dy) / Math.max(e.timeStamp - drag.current.time, 1);
     drag.current = null;
     if (Math.abs(dy) > SWIPE_PX || (Math.abs(dy) > 20 && speed > FLICK_PX_PER_MS)) {
+      markSwiped();
       slide(dy < 0 ? 1 : -1);
     } else if (dy !== 0) {
       snapBack();
@@ -184,6 +208,15 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
           <button type="button" className={styles.close} onClick={() => onChange(null)} aria-label="Close">
             ×
           </button>
+          {/* Phones only (see .hint): the arrows are hidden there. */}
+          {hasMany && !swiped && (
+            <div className={styles.hint} aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" className={styles.hintArrow}>
+                <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Swipe up for next photo
+            </div>
+          )}
           {hasMany && (
             <>
               <button type="button" className={`${styles.nav} ${styles.prev}`} onClick={() => step(-1)} aria-label="Previous photo">
