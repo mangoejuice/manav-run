@@ -1,9 +1,31 @@
 [
   {
+    "id": "2026-07-12-ping-pong",
+    "title": "Ping Pong",
+    "date": "2026-07-12",
+    "photos": [
+      {
+        "src": "R0004191_01",
+        "width": 5112,
+        "height": 3592
+      }
+    ]
+  },
+  {
     "id": "2026-11-28-kenya-landscapes",
     "title": "Kenya Landscapes",
     "date": "2026-05-19",
     "photos": [
+      {
+        "src": "R0003393",
+        "width": 3490,
+        "height": 4363
+      },
+      {
+        "src": "R0003427",
+        "width": 5137,
+        "height": 3372
+      },
       {
         "src": "R0004072",
         "width": 5006,
