@@ -73,15 +73,3 @@ $gap: 10px;
 .overlayDate {
     font-size: 0.75rem;
 }
-
-// Caption under the first photo of each set (mobile).
-.caption {
-    display: none;
-
-    @include mobile-only {
-        display: block;
-        padding-top: 0.35rem;
-        font-size: 0.8rem;
-        line-height: 1.3;
-    }
-}
