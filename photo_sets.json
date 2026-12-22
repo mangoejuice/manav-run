@@ -64,5 +64,41 @@
         "height": 5064
       }
     ]
+  },
+  {
+    "id": "2025-09-04-peru-wildlife",
+    "title": "Peru Wildlife",
+    "date": "2025-09-04",
+    "photos": [
+      {
+        "src": "R0002189",
+        "width": 3865,
+        "height": 4832
+      }
+    ]
+  },
+  {
+    "id": "2025-05-24-citifield",
+    "title": "Citi Field",
+    "date": "2025-05-24",
+    "photos": [
+      {
+        "src": "R0000321",
+        "width": 5926,
+        "height": 3291
+      }
+    ]
+  },
+  {
+    "id": "2025-05-01-court-square",
+    "title": "Court Square",
+    "date": "2025-05-01",
+    "photos": [
+      {
+        "src": "R0000027",
+        "width": 6000,
+        "height": 4000
+      }
+    ]
   }
 ]
